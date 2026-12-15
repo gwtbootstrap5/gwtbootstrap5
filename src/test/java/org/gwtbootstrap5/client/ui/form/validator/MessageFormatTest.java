@@ -20,8 +20,8 @@ package org.gwtbootstrap5.client.ui.form.validator;
  * ==========================LICENSE_END=================================
  */
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 /**
  * Tests for {@link MessageFormat}.
@@ -35,12 +35,12 @@ public class MessageFormatTest {
      */
     @Test
     public void test() {
-        Assert.assertEquals(MessageFormat.format("{1} {2} {1}", "1", "2"), "1 2 1");
-        Assert.assertEquals(MessageFormat.format("{1} is a {2}", "This", "test"), "This is a test");
-        Assert.assertEquals(MessageFormat.format("{1} is a {2}", "This", "test", "test", "test"),
+        Assertions.assertEquals(MessageFormat.format("{1} {2} {1}", "1", "2"), "1 2 1");
+        Assertions.assertEquals(MessageFormat.format("{1} is a {2}", "This", "test"), "This is a test");
+        Assertions.assertEquals(MessageFormat.format("{1} is a {2}", "This", "test", "test", "test"),
             "This is a test");
-        Assert.assertEquals(MessageFormat.format("{1} {2} {1}"), "{1} {2} {1}");
-        Assert.assertEquals(MessageFormat.format("{1} {2} {1}", (Object[]) null), "{1} {2} {1}");
+        Assertions.assertEquals(MessageFormat.format("{1} {2} {1}"), "{1} {2} {1}");
+        Assertions.assertEquals(MessageFormat.format("{1} {2} {1}", (Object[]) null), "{1} {2} {1}");
     }
 
 }

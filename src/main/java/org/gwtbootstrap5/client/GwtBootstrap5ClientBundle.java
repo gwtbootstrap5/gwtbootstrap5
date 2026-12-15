@@ -48,6 +48,6 @@ public interface GwtBootstrap5ClientBundle extends ClientBundle {
      *
      * @return the script
      */
-    @Source("resource/js/bootstrap-5.3.8.min.cache.js")
+    @Source("resource/js/bootstrap-5.3.9.min.cache.js")
     TextResource bootstrap();
 }

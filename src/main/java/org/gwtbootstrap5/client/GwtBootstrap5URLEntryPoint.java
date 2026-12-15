@@ -43,13 +43,13 @@ public class GwtBootstrap5URLEntryPoint implements EntryPoint {
     public void onModuleLoad() {
         final boolean bootstrapLoaded = GwtBootstrap5EntryPoint.isBootstrapLoaded();
         if (!bootstrapLoaded) {
-            StyleInjector.injectCSS("https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css");
+            StyleInjector.injectCSS("https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css");
             StyleInjector.injectCSS("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
         }
 
         final Runnable loadBootstrap = () -> {
             if (!bootstrapLoaded) {
-                ScriptInjector.fromUrl("https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js")
+                ScriptInjector.fromUrl("https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js")
                         .setWindow(ScriptInjector.TOP_WINDOW)
                         .inject();
             }

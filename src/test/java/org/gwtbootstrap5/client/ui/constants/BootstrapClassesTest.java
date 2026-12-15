@@ -20,7 +20,7 @@ package org.gwtbootstrap5.client.ui.constants;
  * ==========================LICENSE_END=================================
  */
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.io.IOException;
@@ -41,8 +41,8 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.google.gwt.dom.client.Style;
 
@@ -56,7 +56,7 @@ import com.google.gwt.dom.client.Style;
 public class BootstrapClassesTest {
 
     private static final String CSS_DIR = "/org/gwtbootstrap5/client/resource/css/";
-    private static final String[] CSS_FILES = {"bootstrap-5.3.8.min.cache.css", "bootstrap-icons-1.13.1.min.cache.css"};
+    private static final String[] CSS_FILES = {"bootstrap-5.3.9.min.cache.css", "bootstrap-icons-1.13.1.min.cache.css"};
 
     /**
      * Enums implementing {@link Style.HasCssName} whose values are attribute values, not classes.
@@ -83,12 +83,12 @@ public class BootstrapClassesTest {
 
     private static Set<String> cssClasses;
 
-    @BeforeClass
+    @BeforeAll
     public static void readCss() throws IOException {
         cssClasses = new HashSet<>();
         for (String file : CSS_FILES) {
             try (InputStream in = BootstrapClassesTest.class.getResourceAsStream(CSS_DIR + file)) {
-                assertTrue("Missing " + file, in != null);
+                assertTrue(in != null, "Missing " + file);
                 Matcher m = CSS_CLASS.matcher(new String(in.readAllBytes(), StandardCharsets.UTF_8));
                 while (m.find()) {
                     cssClasses.add(m.group(1));
@@ -107,11 +107,11 @@ public class BootstrapClassesTest {
                 unexpected.add(owner + " = \"" + classes + "\"");
             }
         });
-        assertTrue("Classes not in Bootstrap 5: " + unexpected, unexpected.isEmpty());
+        assertTrue(unexpected.isEmpty(), "Classes not in Bootstrap 5: " + unexpected);
 
         Set<String> fixed = new TreeSet<>(KNOWN_MISSING);
         fixed.removeAll(missing.keySet());
-        assertTrue("Fixed, remove from KNOWN_MISSING: " + fixed, fixed.isEmpty());
+        assertTrue(fixed.isEmpty(), "Fixed, remove from KNOWN_MISSING: " + fixed);
     }
 
     /**

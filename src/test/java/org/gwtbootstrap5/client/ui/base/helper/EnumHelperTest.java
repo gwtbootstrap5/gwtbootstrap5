@@ -21,12 +21,11 @@ package org.gwtbootstrap5.client.ui.base.helper;
  */
 
 import org.gwtbootstrap5.client.ui.constants.FloatCSS;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.gwtbootstrap5.client.ui.base.helper.EnumHelper.fromStyleName;
-import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.CoreMatchers.nullValue;
-import static org.junit.Assert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * @author Sven Jacobs
@@ -35,12 +34,12 @@ public class EnumHelperTest {
 
     @Test
     public void testFromStyleName() {
-        assertThat(fromStyleName("123 float-start abc", FloatCSS.class, null), is(FloatCSS.LEFT_XS));
-        assertThat(fromStyleName("123 float-end abc", FloatCSS.class, null), is(FloatCSS.RIGHT_XS));
-        assertThat(fromStyleName("float-start float-end abc", FloatCSS.class, null), is(FloatCSS.LEFT_XS));
-        assertThat(fromStyleName("123 abc", FloatCSS.class, null), is(nullValue()));
-        assertThat(fromStyleName("123 abc", FloatCSS.class, FloatCSS.LEFT_XS), is(FloatCSS.LEFT_XS));
-        assertThat(fromStyleName("123 abc", null, null), is(nullValue()));
-        assertThat(fromStyleName(null, FloatCSS.class, null), is(nullValue()));
+        assertEquals(FloatCSS.LEFT_XS, fromStyleName("123 float-start abc", FloatCSS.class, null));
+        assertEquals(FloatCSS.RIGHT_XS, fromStyleName("123 float-end abc", FloatCSS.class, null));
+        assertEquals(FloatCSS.LEFT_XS, fromStyleName("float-start float-end abc", FloatCSS.class, null));
+        assertNull(fromStyleName("123 abc", FloatCSS.class, null));
+        assertEquals(FloatCSS.LEFT_XS, fromStyleName("123 abc", FloatCSS.class, FloatCSS.LEFT_XS));
+        assertNull(fromStyleName("123 abc", null, null));
+        assertNull(fromStyleName(null, FloatCSS.class, null));
     }
 }

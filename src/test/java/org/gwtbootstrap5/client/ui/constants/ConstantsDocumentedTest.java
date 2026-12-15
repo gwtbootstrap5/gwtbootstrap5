@@ -20,7 +20,7 @@ package org.gwtbootstrap5.client.ui.constants;
  * ==========================LICENSE_END=================================
  */
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -33,7 +33,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * The constants are documented per type, not per constant, which doclint can't check: their
@@ -54,7 +54,7 @@ public class ConstantsDocumentedTest {
             files.filter(f -> f.toString().endsWith(".java") && !f.endsWith("package-info.java")).sorted()
                     .forEach(f -> check(f, gaps));
         }
-        assertTrue("Undocumented in client/ui/constants:\n" + String.join("\n", gaps), gaps.isEmpty());
+        assertTrue(gaps.isEmpty(), "Undocumented in client/ui/constants:\n" + String.join("\n", gaps));
     }
 
     private static void check(final Path file, final List<String> gaps) {

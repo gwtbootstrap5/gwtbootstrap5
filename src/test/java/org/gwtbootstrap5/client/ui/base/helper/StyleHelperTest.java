@@ -20,11 +20,11 @@ package org.gwtbootstrap5.client.ui.base.helper;
  * ==========================LICENSE_END=================================
  */
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.gwtbootstrap5.client.ui.base.helper.StyleHelper.containsStyle;
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * @author Sven Jacobs
@@ -35,12 +35,12 @@ public class StyleHelperTest {
     public void testContainsStyle() {
         final String styleNames = "abc-efg 123 hji-klm";
 
-        assertThat(containsStyle(styleNames, "abc-efg"), is(true));
-        assertThat(containsStyle(styleNames, "123"), is(true));
-        assertThat(containsStyle(styleNames, "hji-klm"), is(true));
-        assertThat(containsStyle(styleNames, "mno"), is(false));
-        assertThat(containsStyle(null, "hji-klm"), is(false));
-        assertThat(containsStyle(styleNames, null), is(false));
-        assertThat(containsStyle("abc", "abc"), is(true));
+        assertEquals(true, containsStyle(styleNames, "abc-efg"));
+        assertEquals(true, containsStyle(styleNames, "123"));
+        assertEquals(true, containsStyle(styleNames, "hji-klm"));
+        assertEquals(false, containsStyle(styleNames, "mno"));
+        assertEquals(false, containsStyle(null, "hji-klm"));
+        assertEquals(false, containsStyle(styleNames, null));
+        assertEquals(true, containsStyle("abc", "abc"));
     }
 }
